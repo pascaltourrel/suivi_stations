@@ -1,0 +1,14 @@
+<!-- releves_hebdomadaires/templates/releves_hebdomadaires/liste.html -->
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+     <center><img src="{% static 'logo.png' %}" alt="Logo" class="logo mt-4"></center>
+    <center><h1 class="mt-4">Liste des Relevés Hebdomadaire</h1></center>
+    <ul class="list-group">
+        {% for station in stations %}
+            <li class="list-group-item"><a href="{% url 'detail_station_releve_hebdomadaire' station.id %}">{{ station.nom }}</a></li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'liste_stations_releve_hebdomadaire' %}" class="btn btn-primary mt-3">Retour à la page d'accueil</a>
+    <a href="{% url 'accueil' %}" class="btn btn-primary mt-3">Retour à l'accueil de l'appli</a>
+{% endblock %}

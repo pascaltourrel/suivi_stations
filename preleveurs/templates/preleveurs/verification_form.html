@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une vérification pour {{ station.nom }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        form p {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-actions {
+            margin-top: 20px;
+            text-align: right;
+        }
+        .form-actions button, .form-actions a {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+        }
+        .form-actions .submit-btn {
+            background-color: #28a745;
+        }
+        .form-actions .cancel-btn {
+            background-color: #dc3545;
+            margin-left: 10px;
+        }
+        .errorlist {
+            color: #dc3545;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h1>
+        {% if form.instance.pk %}
+            Modifier la vérification
+        {% else %}
+            Ajouter une nouvelle vérification
+        {% endif %}
+    </h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+           <button type="submit" class="submit-btn">Sauvegarder</button>
+           {% if verification %}
+           <a href="{% url 'station_detail' pk=verification.station.pk %}" class="cancel-btn">Annuler</a>
+           {% else %}
+           <a href="{% url 'station_detail' pk=station.pk %}" class="cancel-btn">Annuler</a>
+           {% endif %}
+        </div>
+    </form>
+    </div>
+</body>
+</html>

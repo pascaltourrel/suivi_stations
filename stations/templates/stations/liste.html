@@ -1,0 +1,15 @@
+<!-- stations/templates/stations/liste.html -->
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+     <center><img src="{% static 'logo.png' %}" alt="Logo" class="logo mt-4"></center>
+    <center><h1 class="mt-4">Liste des Stations</h1></center>
+    <ul class="list-group">
+        {% for station in stations %}
+            <li class="list-group-item"><a href="{% url 'detail_station' station.id %}">{{ station.nom }}</a></li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'liste_stations' %}" class="btn btn-primary mt-3">Retour à la page d'accueil du module</a>
+    <a href="{% url 'accueil' %}" class="btn btn-primary mt-3">Retour à l'accueil de l'appli</a>
+{% endblock %}
+

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails de la Vérification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #333;
+            text-align: center;
+        }
+        .section-box {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+        .section-box h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .data-item {
+            padding: 10px;
+            background-color: #e9ecef;
+            border-left: 5px solid #007bff;
+        }
+        .data-item p {
+            margin: 0;
+        }
+        .actions {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .actions a {
+            display: inline-block;
+            padding: 10px 15px;
+            margin: 0 5px;
+            text-decoration: none;
+            color: white;
+            background-color: #007bff;
+            border-radius: 5px;
+        }
+        .actions a:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Détails de la Vérification</h1>
+        <p style="text-align: center;">Vérification du {{ verification.date_verification|date:"d M Y H:i" }} pour la station **{{ verification.station.nom }}**</p>
+
+        <div class="actions">
+            <a href="{% url 'station_detail' pk=verification.station.pk %}">Retour à la station</a>
+            <a href="{% url 'verification_update' pk=verification.pk %}">Modifier cette vérification</a>
+            <a href="{% url 'verification_delete' pk=verification.pk %}">Supprimer cette vérification</a>
+            <a href="{% url 'verification_pdf_reportlab' pk=verification.pk %}" class="btn-pdf">Télécharger en PDF</a>
+        </div>
+
+        <div class="section-box">
+            <h2>Résultats des calculs</h2>
+            <div class="data-grid">
+                <div class="data-item">
+                    <h3>Répétabilité</h3>
+                    <p><strong>Écart-type:</strong> {{ verification.get_ecart_type_rep|floatformat:3 }} ml</p>
+                    <p><strong>Répétabilité:</strong> {{ verification.get_repetabilite|floatformat:2 }} %</p>
+                </div>
+                <div class="data-item">
+                    <h3>Vitesse d'aspiration</h3>
+                    <p><strong>Vitesse moyenne:</strong> {{ verification.get_vitesse_moyenne|floatformat:3 }} m/s</p>
+                    <p><strong>Temps moyen:</strong> {{ verification.get_temps_moyen|floatformat:2 }} s</p>
+                </div>
+                <div class="data-item">
+                    <h3>Volume prélevé</h3>
+                    <p><strong>Volume théorique:</strong> {{ verification.get_volume_theorique|floatformat:2 }} ml</p>
+                    <p><strong>Écart par rapport au théorique:</strong> {{ verification.get_ecart_pourcentage|floatformat:2 }} %</p>
+                </div>
+                <div class="data-item">
+                    <h3>Fréquence de prélèvement</h3>
+                    <p><strong>Nb théorique de prélèvements:</strong> {{ verification.get_nombre_theorique_prelevement|floatformat:2 }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-box">
+            <h2>Données de saisie</h2>
+            <div class="data-grid">
+                <div class="data-item">
+                    <h3>Vérification de la répétabilité</h3>
+                    <p><strong>Volume programmé:</strong> {{ verification.volume_programme_ml }} ml</p>
+                    <p><strong>Essai 1:</strong> {{ verification.essais1_rep_ml }} ml</p>
+                    <p><strong>Essai 2:</strong> {{ verification.essais2_rep_ml }} ml</p>
+                    <p><strong>Essai 3:</strong> {{ verification.essais3_rep_ml }} ml</p>
+                </div>
+                <div class="data-item">
+                    <h3>Vérification de la vitesse</h3>
+                    <p><strong>Essai 1:</strong> {{ verification.essais1_vitesse_s }} s</p>
+                    <p><strong>Essai 2:</strong> {{ verification.essais2_vitesse_s }} s</p>
+                    <p><strong>Essai 3:</strong> {{ verification.essais3_vitesse_s }} s</p>
+                </div>
+                <div class="data-item">
+                    <h3>Fréquence et volume</h3>
+                    <p><strong>Fréquence d'asservissement:</strong> {{ verification.frequence_asservissement_impulsion }}</p>
+                    <p><strong>Volume mesuré (débitmètre):</strong> {{ verification.volume_mesure_m3 }} m³</p>
+                    <p><strong>Volume prélevé:</strong> {{ verification.volume_preleve_ml }} ml</p>
+                </div>
+                <div class="data-item">
+                    <h3>Volume prélevé</h3>
+                    <p><strong>Volume théorique:</strong> {{ verification.get_volume_theorique|floatformat:2 }} ml</p>
+                    <p><strong>Volume prélevé (réel):</strong> {{ verification.volume_preleve_ml }} ml</p>
+                    <p><strong>Écart par rapport au théorique:</strong> {{ verification.get_ecart_pourcentage|floatformat:2 }} %</p>
+                </div>
+                <div class="data-item">
+                    <h3>Températures</h3>
+                    <p><strong>Température de l'enceinte:</strong> {{ verification.temperature_enceinte_c }} °C</p>
+                    <p><strong>Température du rejet:</strong> {{ verification.temperature_rejet_c }} °C</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

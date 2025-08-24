@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Stations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .actions {
+            white-space: nowrap;
+        }
+        .actions a {
+            margin-right: 10px;
+            text-decoration: none;
+            color: #007bff;
+        }
+        .actions a:hover {
+            text-decoration: underline;
+        }
+        .add-button {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 10px;
+            text-align: center;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .add-button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Liste des Stations de Prélèvement</h1>
+        
+        <a href="{% url 'station_create' %}" class="add-button">Ajouter une nouvelle station</a>
+        <a href="{% url 'accueil' %}" class="add-button">Retour a l'accueil</a>
+        {% if stations %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom de la station</th>
+                    <th>Longueur tuyau (m)</th>
+                    <th>Diamètre tuyau (mm)</th>
+                    <th>Hauteur aspiration (m)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for station in stations %}
+                <tr>
+                    <td>{{ station.nom }}</td>
+                    <td>{{ station.longueur_tuyau_m }}</td>
+                    <td>{{ station.diametre_tuyau_mm }}</td>
+                    <td>{{ station.hauteur_aspiration_m }}</td>
+                    <td class="actions">
+                        <a href="{% url 'station_detail' pk=station.pk %}">Détails</a>
+                        <a href="{% url 'station_update' pk=station.pk %}">Modifier</a>
+                        <a href="{% url 'station_delete' pk=station.pk %}">Supprimer</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Aucune station n'a été trouvée. <a href="{% url 'station_create' %}">Voulez-vous en ajouter une ?</a></p>
+        
+        {% endif %}
+    </div>
+</body>
+</html>

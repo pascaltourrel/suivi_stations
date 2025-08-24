@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+ <center><img src="{% static 'logo.png' %}" alt="Logo" class="logo mt-4"></center>
+    <center><h1 class="mt-4">Planning hebdomadaire</h1></center>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Agent</th>
+                {% for jour in jours_semaine %}
+                    <th colspan="2" class="text-center">{{ jour }}</th>
+                {% endfor %}
+            </tr>
+            <tr>
+                <th></th>
+                {% for jour in jours_semaine %}
+                    {% for demi_journee in demi_journees %}
+                        <th>{{ demi_journee }}</th>
+                    {% endfor %}
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for agent in agents %}
+                <tr>
+                    <td>{{ agent.prenom }} {{ agent.nom }}</td>
+                    {% for jour in jours_semaine %}
+                        {% for demi_journee in demi_journees %}
+                            <td>
+                                {% for planning in plannings %}
+                                    {% if planning.agent == agent and planning.jour == jour and planning.demi_journee == demi_journee %}
+                                        {{ planning.activite }}
+                                    {% endif %}
+                                {% endfor %}
+                            </td>
+                        {% endfor %}
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'liste_planning' %}" class="btn btn-primary mt-3">Retour à la page d'accueil</a>
+    <a href="{% url 'accueil' %}" class="btn btn-primary mt-3">Retour à l'accueil de l'appli</a>
+{% endblock %}

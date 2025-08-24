@@ -1,0 +1,22 @@
+<!-- step_guillestre/templates/step_guillestre/detail.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1 class="mt-4">{{ station.nom }}</h1>
+    <h2 class="mt-3">Relevés</h2>
+    <ul class="list-group">
+        {% for mesure in mesures %}
+            <li class="list-group-item">{{ mesure.date_mesure }} : Nombre de bâchées lit 1 : {{ mesure.nombre_bachee_lit_1 }}, Nombre de bâchées lit 2 : {{ mesure.nombre_bachee_lit_2 }}, Compteur d'eau : {{ mesure.compteur_eau }}</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'ajouter_mesure_step_guillestre' station.id %}" class="btn btn-success mt-3">Ajouter une mesure</a>
+    <a href="{% url 'liste_stations_step_guillestre' %}" class="btn btn-primary mt-3">Retour à la page d'accueil</a>
+
+    <!-- Afficher le graphique -->
+    <h2 class="mt-3">Graphique du nombre de bâchées</h2>
+    <img src="data:image/png;base64,{{ graph }}" alt="Graphique du nombre de bâchées" class="img-fluid">
+
+    <!-- Bouton d'export -->
+    <a href="{% url 'export_mesures_step_guillestre' station.id %}" class="btn btn-info mt-3">Exporter les mesures</a>
+    <a href="{% url 'export_pdf_reportlab_step_guillestre' station.id %}" class="btn btn-primary">Exporter en PDF (ReportLab)</a>
+{% endblock %}

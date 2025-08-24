@@ -1,0 +1,31 @@
+<!-- stations/templates/stations/detail.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1 class="mt-4">{{ station.nom }}</h1>
+    <h2 class="mt-3">Relevés</h2>
+    <ul class="list-group">
+        {% for mesure in mesures %}
+            <li class="list-group-item">{{ mesure.date_mesure }} : {{ mesure.niveau_eau }} m</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'ajouter_mesure' station.id %}" class="btn btn-success mt-3">Ajouter une mesure</a>
+    <a href="{% url 'liste_stations' %}" class="btn btn-primary mt-3">Retour à la page d'accueil</a>
+
+    <!-- Afficher le graphique -->
+    <h2 class="mt-3">Graphique du niveau d'eau</h2>
+    <img src="data:image/png;base64,{{ graph }}" alt="Graphique du niveau d'eau" class="img-fluid">
+
+    <!-- Bouton d'export -->
+    <a href="{% url 'export_mesures' station.id %}" class="btn btn-info mt-3">Exporter les mesures</a>
+
+    <!-- Afficher les alertes -->
+    {% if alertes %}
+        <h2 class="mt-3">Alertes</h2>
+        <ul class="list-group">
+            {% for alerte in alertes %}
+                <li class="list-group-item">{{ alerte.date_mesure }} : Niveau d'eau {{ alerte.niveau_eau }} m (dépasse le seuil de {{ station.seuil_alerte }} m)</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

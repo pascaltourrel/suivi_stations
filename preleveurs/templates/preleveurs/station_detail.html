@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails de la Station: {{ station.nom }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #333;
+            text-align: center;
+        }
+        .details-box {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+        .details-box p {
+            margin: 5px 0;
+        }
+        .actions-bar {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .actions-bar a {
+            display: inline-block;
+            padding: 10px 15px;
+            margin: 0 5px;
+            text-decoration: none;
+            color: white;
+            background-color: #007bff;
+            border-radius: 5px;
+        }
+        .actions-bar a:hover {
+            background-color: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .verification-actions {
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Détails de la Station: {{ station.nom }}</h1>
+
+        <div class="details-box">
+            <h2>Caractéristiques de la station</h2>
+            <p><strong>Longueur tuyau:</strong> {{ station.longueur_tuyau_m }} m</p>
+            <p><strong>Diamètre tuyau:</strong> {{ station.diametre_tuyau_mm }} mm</p>
+            <p><strong>Hauteur aspiration:</strong> {{ station.hauteur_aspiration_m }} m</p>
+        </div>
+        
+        {% if derniere_verification %}
+        <div class="details-box">
+            <h2>Dernière vérification ({{ derniere_verification.date_verification|date:"d M Y" }})</h2>
+            <p><strong>Répétabilité (écart-type):</strong> {{ derniere_verification.get_ecart_type_rep|floatformat:2 }} ml</p>
+            <p><strong>Écart de volume (théorique vs réel):</strong> {{ derniere_verification.get_ecart_pourcentage|floatformat:2 }} %</p>
+        </div>
+        {% else %}
+        <p>Aucune vérification n'a été enregistrée pour cette station.</p>
+        {% endif %}
+
+        <div class="actions-bar">
+            <a href="{% url 'station_list' %}">Retour à la liste</a>
+            <a href="{% url 'station_update' pk=station.pk %}">Modifier la station</a>
+            <a href="{% url 'verification_create' station_pk=station.pk %}">Ajouter une vérification</a>
+        </div>
+
+        <h2>Historique des vérifications</h2>
+        
+        {% if verifications %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Volume programmé (ml)</th>
+                    <th>Écart-type (ml)</th>
+                    <th>Vitesse moyenne (m/s)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for verification in verifications %}
+                <tr>
+                    <td>{{ verification.date_verification|date:"d M Y H:i" }}</td>
+                    <td>{{ verification.volume_programme_ml }}</td>
+                    <td>{{ verification.get_ecart_type_rep|floatformat:2 }}</td>
+                    <td>{{ verification.get_vitesse_moyenne|floatformat:2 }}</td>
+                    <td class="verification-actions">
+                        <a href="{% url 'verification_detail' pk=verification.pk %}">Détails</a>
+                        <a href="{% url 'verification_update' pk=verification.pk %}">Modifier</a>
+                        <a href="{% url 'verification_delete' pk=verification.pk %}">Supprimer</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Aucune vérification n'a été enregistrée pour cette station. <a href="{% url 'verification_create' station_pk=station.pk %}">Ajoutez-en une.</a></p>
+        {% endif %}
+    </div>
+</body>
+</html>
